@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Lappens Grill – Hedemora | Hamburgare, korv & tunnbröd</title>
+  <meta name="description" content="Lappens Grill i Hedemora. Sveriges mest välkända grill: hamburgare, korv, tunnbrödsrullar och stora portioner. Öppet alla dagar.">
+  <meta name="theme-color" content="#141012">
+  <meta property="og:title" content="Lappens Grill – Hedemora">
+  <meta property="og:description" content="Hamburgare, korv och tunnbröd. Öppet alla dagar, Melinsgatan 13, Hedemora.">
+  <meta property="og:image" content="img/hero.jpg">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23b20d32'/%3E%3Ctext x='32' y='46' font-family='Georgia,serif' font-style='italic' font-weight='700' font-size='40' fill='white' text-anchor='middle'%3EL%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/hero-small.jpg" media="(max-width: 700px)">
+  <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FastFoodRestaurant",
+    "name": "Lappens Grill",
+    "image": "img/hero.jpg",
+    "telephone": "+46225-14928",
+    "email": "lappensgrill@gmail.com",
+    "servesCuisine": ["Hamburgare", "Korv", "Tunnbröd"],
+    "priceRange": "kr",
+    "address": { "@type": "PostalAddress", "streetAddress": "Melinsgatan 13", "postalCode": "776 33", "addressLocality": "Hedemora", "addressCountry": "SE" },
+    "openingHoursSpecification": [
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "10:00", "closes": "22:00", "validFrom": "2026-06-01", "validThrough": "2026-08-31" },
+      { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"], "opens": "10:00", "closes": "21:00" }
+    ],
+    "sameAs": ["https://www.facebook.com/LappensGrill/"]
+  }
+  </script>
+</head>
+<body>
+
+<header class="topbar" id="top">
+  <a href="#top" class="topbar-logo" aria-label="Lappens Grill, till toppen">
+    <img src="img/logo-white.png" alt="Lappens Grill Hedemora" width="96" height="58">
+  </a>
+  <nav class="topbar-nav" aria-label="Huvudmeny">
+    <a href="#meny">Meny</a>
+    <a href="#hitta">Hitta hit</a>
+    <a href="#om">Om oss</a>
+  </nav>
+  <a class="btn btn-red btn-sm" href="tel:+4622514928">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
+    <span>0225-149 28</span>
+  </a>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <picture>
+      <source media="(max-width: 700px)" srcset="img/hero-small.jpg">
+      <img class="hero-bg" src="img/hero.jpg" alt="Lappens Grill sedd från ovan en sommardag" width="1259" height="944">
+    </picture>
+    <div class="hero-inner">
+      <p class="status" id="status" aria-live="polite"><span class="dot"></span><span class="status-text">Öppet alla dagar</span></p>
+      <h1>Sveriges mest<br>välkända grill</h1>
+      <p class="hero-sub">Hamburgare, korv och tunnbrödsrullar i Hedemora. Stora portioner, bra råvaror och snabb service.</p>
+      <div class="hero-cta">
+        <a class="btn btn-red" href="#meny">Se menyn</a>
+        <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&destination=Lappens+Grill,+Melinsgatan+13,+776+33+Hedemora" target="_blank" rel="noopener">Vägbeskrivning</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AWARD + USP -->
+  <section class="award">
+    <div class="medal" aria-hidden="true">NR1</div>
+    <div>
+      <p class="award-kicker">Utsedd av Expressens läsare</p>
+      <p class="award-title">”Bästa korvmojen” – Sveriges bästa gatukök</p>
+    </div>
+  </section>
+
+  <ul class="usp" aria-label="Det här är Lappens">
+    <li><strong>Stora portioner</strong><span>Ingen går hungrig härifrån</span></li>
+    <li><strong>Snabb service</strong><span>30 personer i köket på sommaren</span></li>
+    <li><strong>Öppet varje dag</strong><span>Året runt, från klockan 10</span></li>
+  </ul>
+
+  <!-- MENU -->
+  <section class="menu" id="meny" aria-labelledby="meny-rubrik">
+    <div class="wrap">
+      <h2 id="meny-rubrik" class="section-title">Vår meny</h2>
+      <p class="legend">
+        <span><b>Bröd</b> = med bröd</span>
+        <span><b>Mos/strips</b> = direkt på mos eller strips</span>
+        <span><b>Meal</b> = med strips och dryck</span>
+      </p>
+    </div>
+    <nav class="chips" id="chips" aria-label="Menykategorier"></nav>
+    <div class="wrap" id="menu-root"></div>
+    <noscript><p class="wrap">Slå på JavaScript för att se menyn, eller ring oss på 0225-149 28.</p></noscript>
+  </section>
+
+  <!-- HOURS + FIND -->
+  <section class="visit" id="hitta" aria-labelledby="hitta-rubrik">
+    <div class="wrap">
+      <h2 id="hitta-rubrik" class="section-title">Öppettider & hitta hit</h2>
+      <div class="visit-grid">
+        <div class="card hours">
+          <h3>Öppettider</h3>
+          <div class="hours-row" data-season="summer">
+            <div><strong>Sommar</strong><span>1 juni – 31 augusti</span></div>
+            <div class="time">10–22<small>alla dagar</small></div>
+          </div>
+          <div class="hours-row" data-season="regular">
+            <div><strong>Resten av året</strong><span>1 september – 31 maj</span></div>
+            <div class="time">10–21<small>alla dagar</small></div>
+          </div>
+          <img class="hours-img" src="img/winter.jpg" alt="Lappens Grill en vinterdag, sedd från ovan" loading="lazy" width="1233" height="925">
+        </div>
+
+        <div class="card find">
+          <h3>Hitta hit</h3>
+          <p class="address">Melinsgatan 13<br>776 33 Hedemora</p>
+          <div class="find-actions">
+            <a class="btn btn-red" href="https://www.google.com/maps/dir/?api=1&destination=Lappens+Grill,+Melinsgatan+13,+776+33+Hedemora" target="_blank" rel="noopener">Vägbeskrivning</a>
+            <a class="btn btn-outline" href="tel:+4622514928">Ring 0225-149 28</a>
+          </div>
+          <div class="map">
+            <iframe title="Karta till Lappens Grill" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+              src="https://maps.google.com/maps?q=Lappens%20Grill%2C%20Melinsgatan%2013%2C%20Hedemora&z=15&output=embed"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="about" id="om" aria-labelledby="om-rubrik">
+    <div class="wrap about-inner">
+      <h2 id="om-rubrik" class="section-title light">Gatukök som ger valuta för pengarna</h2>
+      <p>Lappens Grill är känt i hela Sverige. Vi vill att alla våra gäster ska lämna Lappens rejält mätta, nöjda och glada, och det gör vi med stora portioner, hög kvalitet på råvarorna och snabb service.</p>
+      <p>På sommaren är vi 30 personer i köket, på vintern 12.</p>
+      <div class="jobs">
+        <strong>Vill du jobba hos oss?</strong>
+        <a href="mailto:lappensgrill@gmail.com?subject=Jobb%20p%C3%A5%20Lappens">Mejla oss</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-inner">
+    <img src="img/logo-white.png" alt="Lappens Grill" width="120" height="73" loading="lazy">
+    <div>
+      <p>Melinsgatan 13, 776 33 Hedemora</p>
+      <p><a href="tel:+4622514928">0225-149 28</a> · <a href="mailto:lappensgrill@gmail.com">lappensgrill@gmail.com</a></p>
+      <p><a href="https://www.facebook.com/LappensGrill/" target="_blank" rel="noopener">Följ oss på Facebook</a></p>
+    </div>
+    <p class="copy">© <span id="year">2026</span> Lappens Grill</p>
+  </div>
+</footer>
+
+<!-- Mobile action bar -->
+<nav class="actionbar" aria-label="Snabbval">
+  <a href="#meny"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>Meny</a>
+  <a href="tel:+4622514928" class="primary"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.2 15.2 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>Ring</a>
+  <a href="https://www.google.com/maps/dir/?api=1&destination=Lappens+Grill,+Melinsgatan+13,+776+33+Hedemora" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Hitta hit</a>
+</nav>
+
+<script src="menu.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
