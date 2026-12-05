@@ -1,0 +1,11 @@
+{
+  "name": "Lappens Grill Hedemora",
+  "short_name": "Lappens",
+  "icons": [
+    { "src": "img/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "img/icons/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ],
+  "theme_color": "#141012",
+  "background_color": "#b20d32",
+  "display": "browser"
+}
