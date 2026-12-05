@@ -151,6 +151,20 @@ h1, h2, h3, h4 { margin: 0; }
 .map iframe { width: 100%; height: 100%; border: 0; }
 
 /* About */
+.review-links { display: flex; flex-direction: column; gap: 12px; margin: 6px auto 0; }
+.review-links p { margin: 0; color: var(--muted); font-size: 15px; }
+.review-links div { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.suppliers { padding: 56px 0 64px; }
+.suppliers-intro { color: var(--muted); margin: 14px 0 22px; font-size: 16px; }
+.supplier-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.supplier-grid li { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 12px 14px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px; text-align: center; }
+.supplier-grid img { height: 54px; width: auto; max-width: 100%; object-fit: contain; }
+.supplier-grid span { font-size: 13.5px; color: var(--muted); line-height: 1.3; }
+
+.vision { margin: 26px 0 0; padding: 18px 20px; border-left: 4px solid var(--gold); background: rgba(255,255,255,.06); border-radius: 0 var(--radius) var(--radius) 0; font-size: 18px; line-height: 1.5; color: rgba(255,255,255,.92); }
+.vision strong { display: block; font-family: var(--head); text-transform: uppercase; letter-spacing: .04em; color: var(--gold); font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+
 .about { background: var(--ink) url("img/pattern-red.jpg") center / 360px; position: relative; color: #fff; padding: 72px 0; }
 .about::before { content: ""; position: absolute; inset: 0; background: rgba(20,16,18,.9); }
 .about-inner { position: relative; max-width: 760px; }
@@ -193,6 +207,8 @@ h1, h2, h3, h4 { margin: 0; }
   .visit-grid { grid-template-columns: 1fr 1fr; }
   .ratings { max-width: 560px; }
   .review { width: 320px; }
+  .supplier-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .supplier-grid img { height: 64px; }
   .footer { padding-bottom: 48px; }
   .footer-inner { grid-template-columns: auto 1fr auto; align-items: center; gap: 32px; }
   .actionbar { display: none; }
