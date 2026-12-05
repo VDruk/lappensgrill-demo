@@ -214,6 +214,7 @@ h1, h2, h3, h4 { margin: 0; }
   .about-inner > p, .about-inner .vision, .about-inner .jobs { max-width: 760px; }
   .about .section-title { white-space: nowrap; font-size: clamp(34px, 4.6vw, 52px); }
   .ratings { max-width: none; grid-template-columns: repeat(4, 1fr); }
+  .m-only { display: none; }
   .review { width: 320px; }
   .supplier-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
   .supplier-grid img { height: 64px; }
