@@ -66,7 +66,11 @@
         links.forEach((l) => {
           const on = l.dataset.id === en.target.id;
           l.classList.toggle("active", on);
-          if (on) l.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+          // Scroll only the chip row sideways – never the page itself
+          if (on) {
+            const row = l.parentElement;
+            row.scrollTo({ left: l.offsetLeft - (row.clientWidth - l.offsetWidth) / 2, behavior: "smooth" });
+          }
         });
       });
     }, { rootMargin: "-45% 0px -50% 0px" });

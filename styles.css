@@ -47,7 +47,7 @@ h1, h2, h3, h4 { margin: 0; }
 .hero-bg { position: absolute; z-index: 0; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; }
 .hero::after { content: ""; position: absolute; z-index: 1; inset: 0; background: linear-gradient(180deg, rgba(20,16,18,.55) 0%, rgba(20,16,18,.2) 35%, rgba(20,16,18,.92) 100%); }
 .hero-inner { position: relative; z-index: 2; width: 100%; max-width: 1080px; margin: 0 auto; padding: 120px 20px 48px; }
-.hero h1 { font-family: var(--head); font-weight: 700; text-transform: uppercase; font-size: clamp(44px, 12vw, 96px); line-height: .95; letter-spacing: .01em; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
+.hero h1 { font-family: var(--head); font-weight: 700; text-transform: uppercase; font-size: clamp(44px, 12vw, 96px); line-height: 1.08; letter-spacing: .01em; text-shadow: 0 2px 24px rgba(0,0,0,.45); }
 .hero-sub { font-size: 18px; max-width: 30ch; margin: 16px 0 26px; opacity: .92; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; }
 .status { display: inline-flex; align-items: center; gap: 8px; margin: 0 0 18px; padding: 6px 14px; border-radius: 999px; background: rgba(0,0,0,.45); font-size: 14px; font-weight: 600; backdrop-filter: blur(6px); }
@@ -74,7 +74,7 @@ h1, h2, h3, h4 { margin: 0; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 14px 0 0; font-size: 14px; color: var(--muted); }
 .legend b { color: var(--ink); }
 .chips { position: sticky; top: var(--topbar); z-index: 40; margin-top: 20px; background: rgba(250,246,240,.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-.chips-inner { display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px; max-width: 1080px; margin: 0 auto; scrollbar-width: none; }
+.chips-inner { position: relative; display: flex; gap: 8px; overflow-x: auto; padding: 10px 20px; max-width: 1080px; margin: 0 auto; scrollbar-width: none; }
 .chips-inner::-webkit-scrollbar { display: none; }
 .chips a { flex: none; padding: 8px 16px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); text-decoration: none; font-weight: 600; font-size: 15px; white-space: nowrap; transition: background .15s, color .15s; }
 .chips a.active { background: var(--ink); color: #fff; border-color: var(--ink); }
@@ -107,6 +107,20 @@ h1, h2, h3, h4 { margin: 0; }
 .cat.compact .dish:last-child { border-bottom: 0; }
 .cat.compact .dish h4 { font-size: 16px; font-weight: 500; }
 .cat.compact .price { background: none; padding: 0; align-items: flex-end; }
+
+
+/* Reviews */
+.reviews { padding: 56px 0 8px; }
+.ratings { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 22px 0 16px; }
+.rating { background: var(--ink); color: #fff; border-radius: var(--radius); padding: 16px 18px; display: flex; flex-direction: column; }
+.rating .score { font-family: var(--head); font-size: 40px; font-weight: 600; line-height: 1; }
+.rating .stars { color: var(--gold); letter-spacing: 2px; margin: 6px 0 4px; }
+.rating .src { font-size: 13px; color: rgba(255,255,255,.7); }
+.quotes { list-style: none; margin: 0 -20px; padding: 4px 20px 12px; display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.quotes::-webkit-scrollbar { display: none; }
+.quotes li { flex: 0 0 80%; scroll-snap-align: start; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+.quotes blockquote { margin: 0; font-size: 18px; font-weight: 600; line-height: 1.35; }
+.quotes cite { font-style: normal; font-size: 13px; color: var(--muted); }
 
 /* Visit */
 .visit { padding: 64px 0; }
@@ -168,6 +182,8 @@ h1, h2, h3, h4 { margin: 0; }
   .cat.compact .dishes { grid-template-columns: 1fr 1fr; column-gap: 40px; }
   .cat.compact .dish:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
   .visit-grid { grid-template-columns: 1fr 1fr; }
+  .ratings { max-width: 560px; }
+  .quotes { margin: 0; padding: 4px 0 12px; display: grid; grid-template-columns: repeat(4, 1fr); overflow: visible; }
   .footer { padding-bottom: 48px; }
   .footer-inner { grid-template-columns: auto 1fr auto; align-items: center; gap: 32px; }
   .actionbar { display: none; }
