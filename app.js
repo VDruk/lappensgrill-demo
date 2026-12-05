@@ -91,7 +91,18 @@
     el.querySelector(".status-text").textContent = open
       ? `Öppet nu · stänger ${close}:00`
       : `Stängt just nu · öppnar ${mins >= close * 60 ? "i morgon " : ""}10:00`;
-    document.querySelector(`.hours-row[data-season="${summer ? "summer" : "regular"}"]`)?.classList.add("current");
+    // ?sasong=sommar / ?sasong=vinter shows the other season's photo and "Nu" label (handy for demos)
+    const force = new URLSearchParams(location.search).get("sasong");
+    const season = force === "sommar" ? true : force === "vinter" ? false : summer;
+    document.querySelectorAll(".hours-row").forEach((r) =>
+      r.classList.toggle("current", r.dataset.season === (season ? "summer" : "regular")));
+    // Summer photo in summer, the winter aerial the rest of the year
+    const img = document.querySelector(".hours-img");
+    if (img && !season && img.dataset.winter && !img.dataset.swapped) {
+      img.src = img.dataset.winter;
+      img.alt = img.dataset.winterAlt;
+      img.dataset.swapped = "1";
+    }
   }
 
   // Reviews: mix sources, show as an endless, slowly moving strip
