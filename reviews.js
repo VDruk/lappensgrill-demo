@@ -1,7 +1,7 @@
 /*
-  Real customer reviews, copied word for word from Google Maps and Facebook (December 2026).
+  Real customer reviews, copied from Google Maps, Facebook and Tripadvisor (December 2026).
+  Only reviews from the last 3 years (December 2023 or later).
   Google dates are approximate (Google only shows "x months ago").
-  Facebook doesn't show dates on the review list, so they have none.
   To add a review: copy a line and change the text, name, source and date.
 */
 window.OMDOMEN = [
@@ -16,8 +16,8 @@ window.OMDOMEN = [
   { text: "Generösa portioner, saftiga hamburgare och riktigt krispiga pommes. Trevlig service och väldigt prisvärt. Rekommenderas varmt!", namn: "Nor Y.", kalla: "Google", datum: "apr 2026" },
   { text: "Hawaii burgaren är grymt god.", namn: "Jon B.", kalla: "Google", datum: "apr 2026" },
   { text: "Wow vilken pjäs till hamburgare! … Snabb service och bra mat, jag rekommenderar!", namn: "Patrik N.", kalla: "Google", datum: "feb 2026" },
-  { text: "Best burger anywhere", namn: "Lee H.", kalla: "Facebook" },
-  { text: "Alltid bra service och god mat.", namn: "Stefan I.", kalla: "Facebook" },
-  { text: "Riktig korvkioskmat, och jättegott", namn: "Nicklas H.", kalla: "Facebook" },
-  { text: "Mycket god mat! Rekommenderas!", namn: "Hasse S.", kalla: "Facebook" },
+  { text: "Riktig korvkioskmat, och jättegott 👍👍", namn: "Nicklas H.", kalla: "Facebook", datum: "jul 2026" },
+  { text: "Den jättetrevliga personen i luckan … God mat och bra service.", namn: "Mona L.", kalla: "Facebook", datum: "jun 2024" },
+  { text: "Den godaste kioskburgare jag någonsin ätit. … Sjyst komponerad burgare! Mycket och goda pommes i mealet.", namn: "Roger S.", kalla: "Tripadvisor", datum: "maj 2024" },
+  { text: "Vi ger Lappens 10/10!!", namn: "Leo H.", kalla: "Tripadvisor", datum: "jun 2024" },
 ];

@@ -100,28 +100,48 @@
     if (!box || !window.OMDOMEN) return;
     const list = [...window.OMDOMEN];
     for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    const badge = (k) => k === "Google"
+      ? `<span class="src-badge google">${[..."Google"].map((c) => `<b>${c}</b>`).join("")}</span>`
+      : `<span class="src-badge ${k.toLowerCase()}">${esc(k)}</span>`;
     const card = (r) => `<figure class="review"><blockquote>”${esc(r.text)}”</blockquote>
-      <cite><span class="src-badge ${r.kalla.toLowerCase()}">${esc(r.kalla)}</span>${esc(r.namn)}${r.datum ? " · " + esc(r.datum) : ""}</cite></figure>`;
+      <cite>${badge(r.kalla)}${esc(r.namn)}${r.datum ? " · " + esc(r.datum) : ""}</cite></figure>`;
     const cards = list.map(card).join("");
     box.innerHTML = `<div class="marquee-track">${cards}${cards}</div>`; // doubled for a seamless loop
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const track = box.firstElementChild;
-    let paused = false, resumeTimer, pos = 0, last = performance.now();
-    const pause = () => { paused = true; clearTimeout(resumeTimer); };
-    const resume = () => { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { pos = box.scrollLeft; paused = false; }, 2500); };
-    box.addEventListener("pointerenter", pause);
-    box.addEventListener("pointerleave", resume);
-    box.addEventListener("touchstart", pause, { passive: true });
-    box.addEventListener("touchend", resume);
-    box.addEventListener("wheel", () => { pause(); resume(); }, { passive: true });
+
+    const all = box.querySelectorAll(".review");
+    const period = () => all[list.length].offsetLeft - all[0].offsetLeft; // width of one full set
+    let pos = 0, last = performance.now(), userActive = false, hover = false, ours = false, idle;
+
+    // Any scroll we did not cause ourselves = the visitor is swiping. Hand over control until they stop.
+    box.addEventListener("scroll", () => {
+      if (ours) { ours = false; return; }
+      userActive = true;
+      clearTimeout(idle);
+      idle = setTimeout(() => { userActive = false; pos = box.scrollLeft; }, 2500);
+    }, { passive: true });
+    box.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") hover = true; });
+    box.addEventListener("pointerleave", (e) => { if (e.pointerType === "mouse") { hover = false; pos = box.scrollLeft; } });
+    box.addEventListener("touchstart", () => { userActive = true; clearTimeout(idle); }, { passive: true });
+
     (function tick(now) {
       const dt = Math.min(now - last, 100); last = now;
-      const half = track.scrollWidth / 2;
-      if (!paused) { pos += dt * 0.035; if (pos >= half) pos -= half; box.scrollLeft = pos; }
-      else if (box.scrollLeft >= half) { box.scrollLeft -= half; }
+      if (!userActive && !hover) {
+        const p = period();
+        pos += dt * 0.035;
+        if (pos >= p) pos -= p;                       // jump back by exactly one set – looks identical
+        if (Math.abs(box.scrollLeft - pos) >= 1) { ours = true; box.scrollLeft = pos; }
+      }
       requestAnimationFrame(tick);
     })(last);
   }
+
+  // Logo = back to the very top (the header is fixed, so "#top" alone doesn't move the page)
+  document.querySelector(".topbar-logo")?.addEventListener("click", (e) => {
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    history.replaceState(null, "", location.pathname + location.search);
+  });
 
   render();
   reviews();
