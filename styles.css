@@ -154,7 +154,7 @@ h1, h2, h3, h4 { margin: 0; }
 /* About */
 .review-links { display: flex; flex-direction: column; gap: 12px; margin: 6px auto 0; }
 .review-links p { margin: 0; color: var(--muted); font-size: 15px; }
-.review-links div { display: flex; flex-wrap: wrap; gap: 10px; }
+.review-links div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 340px; }
 
 .suppliers { padding: 56px 0 0; }
 .suppliers-intro { color: var(--muted); margin: 14px 0 22px; font-size: 16px; }
