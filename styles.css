@@ -133,7 +133,8 @@ h1, h2, h3, h4 { margin: 0; }
 
 /* Visit */
 .visit { padding: 64px 0; }
-.visit-grid { display: grid; gap: 16px; margin-top: 24px; }
+.visit-grid { display: grid; gap: 48px; }
+.visit-col .section-title { margin-bottom: 20px; }
 .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; overflow: hidden; }
 .card h3 { font-family: var(--head); text-transform: uppercase; font-size: 24px; margin-bottom: 14px; }
 .hours-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 12px; background: var(--cream); margin-bottom: 10px; }
@@ -204,7 +205,10 @@ h1, h2, h3, h4 { margin: 0; }
   .dish { justify-content: space-between; }
   .cat.compact .dishes { grid-template-columns: 1fr 1fr; column-gap: 40px; }
   .cat.compact .dish:nth-last-child(2):nth-child(odd) { border-bottom: 0; }
-  .visit-grid { grid-template-columns: 1fr 1fr; }
+  .visit-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+  .about-inner { max-width: 1040px; }
+  .about-inner > p, .about-inner .vision, .about-inner .jobs { max-width: 760px; }
+  .about .section-title { white-space: nowrap; font-size: clamp(34px, 4.6vw, 52px); }
   .ratings { max-width: 560px; }
   .review { width: 320px; }
   .supplier-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
