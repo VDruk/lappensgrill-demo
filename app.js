@@ -94,7 +94,37 @@
     document.querySelector(`.hours-row[data-season="${summer ? "summer" : "regular"}"]`)?.classList.add("current");
   }
 
+  // Reviews: mix sources, show as an endless, slowly moving strip
+  function reviews() {
+    const box = document.getElementById("marquee");
+    if (!box || !window.OMDOMEN) return;
+    const list = [...window.OMDOMEN];
+    for (let i = list.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [list[i], list[j]] = [list[j], list[i]]; }
+    const card = (r) => `<figure class="review"><blockquote>”${esc(r.text)}”</blockquote>
+      <cite><span class="src-badge ${r.kalla.toLowerCase()}">${esc(r.kalla)}</span>${esc(r.namn)}${r.datum ? " · " + esc(r.datum) : ""}</cite></figure>`;
+    const cards = list.map(card).join("");
+    box.innerHTML = `<div class="marquee-track">${cards}${cards}</div>`; // doubled for a seamless loop
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const track = box.firstElementChild;
+    let paused = false, resumeTimer, pos = 0, last = performance.now();
+    const pause = () => { paused = true; clearTimeout(resumeTimer); };
+    const resume = () => { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { pos = box.scrollLeft; paused = false; }, 2500); };
+    box.addEventListener("pointerenter", pause);
+    box.addEventListener("pointerleave", resume);
+    box.addEventListener("touchstart", pause, { passive: true });
+    box.addEventListener("touchend", resume);
+    box.addEventListener("wheel", () => { pause(); resume(); }, { passive: true });
+    (function tick(now) {
+      const dt = Math.min(now - last, 100); last = now;
+      const half = track.scrollWidth / 2;
+      if (!paused) { pos += dt * 0.035; if (pos >= half) pos -= half; box.scrollLeft = pos; }
+      else if (box.scrollLeft >= half) { box.scrollLeft -= half; }
+      requestAnimationFrame(tick);
+    })(last);
+  }
+
   render();
+  reviews();
   scrollSpy();
   status();
   setInterval(status, 60000);
