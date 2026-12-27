@@ -5,8 +5,10 @@
   To add a review: copy a line and change the text, name, source and date.
 */
 window.OMDOMEN = [
-  { text: "Klassisk gatukök/grill. Hjälpsam och trevlig personal, gott käk och väl tilltagna portioner.", namn: "Joakim N.", kalla: "Google", datum: "nov 2026" },
-  { text: "Bästa lappens! Finns inget som den!", namn: "Linus J.", kalla: "Google", datum: "nov 2026" },
+  { text: "En riktig god handburgare som dom smakade förr och perfekta pommes", namn: "Stefan Z.", kalla: "Google", datum: "nov 2026" },
+  { text: "Väldigt stora portioner!", namn: "Marie S.", kalla: "Google", datum: "nov 2026" },
+  { text: "Klassisk gatukök/grill. Hjälpsam och trevlig personal, gott käk och väl tilltagna portioner.", namn: "Joakim N.", kalla: "Google", datum: "okt 2026" },
+  { text: "Bästa lappens! Finns inget som den!", namn: "Linus J.", kalla: "Google", datum: "okt 2026" },
   { text: "God mat rejäla portioner. Trevlig personal.", namn: "Tomas O.", kalla: "Google", datum: "sep 2026" },
   { text: "Toppenbra (och alldeles galet stora!) portioner.", namn: "Jenny N.", kalla: "Google", datum: "sep 2026" },
   { text: "Tunnbrödrullen, moset, korven = Supergott!", namn: "Marie Ö.", kalla: "Google", datum: "aug 2026" },
