@@ -154,7 +154,13 @@ h1, h2, h3, h4 { margin: 0; }
 
 /* About */
 .review-links { display: flex; flex-direction: column; gap: 12px; margin: 6px auto 0; }
-.review-links p { margin: 0; color: var(--muted); font-size: 15px; }
+.review-links p { margin: 0; color: var(--ink); font-size: 17px; font-weight: 600; }
+.review-links .btn { box-shadow: 0 2px 8px rgba(20,16,18,.12); }
+.review-links .btn svg { width: 20px; height: 20px; }
+.btn-google { background: #fff; color: var(--ink); border-color: #dadce0; }
+.btn-google:hover { background: #f4f7fe; }
+.btn-facebook { background: #1877f2; color: #fff; }
+.btn-facebook:hover { background: #0f63d1; }
 .review-links div { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; max-width: 340px; }
 
 .suppliers { padding: 56px 0 0; }
