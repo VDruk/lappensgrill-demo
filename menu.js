@@ -5,6 +5,7 @@
   Prisfält:
     brod  = Med bröd
     mos   = Direkt på mos / strips
+    strips = Direkt på strips, bara när priset skiljer sig från mos
     meal  = Som meal
     pris  = Ett pris (tillbehör, dryck, tunnbröd)
   Hamburgare har tre storlekar: [90 g, 150 g, 200 g]
@@ -13,14 +14,14 @@ window.MENY = [
   {
     id: "hamburgare", namn: "Hamburgare", storlekar: ["90 g", "150 g", "200 g"],
     ratter: [
-      { namn: "Naturell burgare", brod: [48, 58, 64], mos: [79, 89, 88], meal: [91, 102, 109] },
-      { namn: "Starburgare", info: "Dressing, sallad, lök, skivad gurka, ketchup och senap", brod: [67, 77, 83], mos: [98, 108, 113], meal: [111, 122, 128] },
+      { namn: "Naturell burgare", brod: [48, 58, 64], mos: [79, 89, 96], meal: [91, 102, 109] },
+      { namn: "Starburgare", info: "Dressing, sallad, lök, skivad gurka, ketchup och senap", brod: [67, 77, 83], mos: [98, 108, 112], strips: [98, 108, 113], meal: [111, 122, 128] },
       { namn: "Ostburgare", info: "Dressing, sallad, lök, skivad gurka, ost, ketchup och senap", brod: [73, 86, 91], mos: [107, 117, 122], meal: [121, 132, 137] },
       { namn: "Bacon- och ostburgare", info: "Dressing, sallad, lök, bacon, ost, ketchup och senap", brod: [94, 103, 109], mos: [124, 134, 139], meal: [139, 149, 154] },
       { namn: "Lappens special", info: "Mexidressing, sallad, lök och västkustsallad", brod: [94, 103, 109], mos: [124, 134, 139], meal: [139, 149, 154], tagg: "Husets" },
-      { namn: "Mexiburgare", info: "Mexidressing, sallad, lök, jalapeños, ketchup och senap", brod: [71, 81, 87], mos: [112, 122, 134], meal: [117, 127, 137] },
+      { namn: "Mexiburgare", info: "Mexidressing, sallad, lök, jalapeños, ketchup och senap", brod: [71, 81, 87], mos: [102, 112, 117], strips: [112, 122, 134], meal: [117, 127, 137] },
       { namn: "Bearnaiseburgare", info: "Bearnaisesås, sallad, lök, tomat, ketchup och senap", brod: [68, 79, 85], mos: [99, 109, 115], meal: [114, 124, 132] },
-      { namn: "Hawaiiburgare", info: "Dallassallad, sallad, lök, tomat, ost, ketchup och senap", brod: [77, 91, 94], mos: [111, 121, 126], meal: [126, 136, 141] },
+      { namn: "Hawaiiburgare", info: "Dallassallad, sallad, lök, tomat, ost, ketchup och senap", brod: [80, 91, 94], mos: [111, 121, 124], strips: [111, 121, 126], meal: [126, 136, 141] },
     ]
   },
   {
@@ -30,7 +31,7 @@ window.MENY = [
       { namn: "Stekkorv", brod: 46, mos: 81 },
       { namn: "Bratwurst / chorizo / kabanoss", brod: 46, mos: 81 },
       { namn: "Halv special", info: "En kokt eller grillad i bröd med mos", brod: 52 },
-      { namn: "Hel special", info: "Två kokta eller grillade i bröd med mos", brod: 62, tagg: "Klassiker" },
+      { namn: "Hel special", info: "Två kokta eller grillade i bröd med mos", brod: 67, tagg: "Klassiker" },
       { namn: "Stekkorv special", info: "I bröd med mos", brod: 72 },
       { namn: "Bratwurst / chorizo / kabanoss special", info: "I bröd med mos", brod: 72 },
       { namn: "French hot dog, kokt / grillad", info: "French-, vitlöks- eller chilidressing", brod: 31 },
@@ -41,7 +42,7 @@ window.MENY = [
   {
     id: "tunnbrod", namn: "Tunnbröd",
     ratter: [
-      { namn: "Tunnbrödsrulle original", info: "Sallad, tomat, ost, senap och ketchup", pris: 58, tagg: "Klassiker" },
+      { namn: "Tunnbrödsrulle original", info: "Sallad, tomat, ost, senap och ketchup", pris: 56, tagg: "Klassiker" },
       { namn: "Kokt / grillad korv", info: "Sallad, tomat, senap och ketchup", pris: 79 },
       { namn: "Stekkorv", info: "Sallad, tomat, senap och ketchup", pris: 95 },
       { namn: "Bratwurst / chorizo / kabanoss", info: "Sallad, tomat, senap och ketchup", pris: 95 },
@@ -69,11 +70,11 @@ window.MENY = [
     id: "vego", namn: "Vegetariskt",
     ratter: [
       { namn: "Greenburger", info: "Dressing, sallad, lök, skivad gurka, senap och ketchup", brod: 95, mos: 101, meal: 113 },
-      { namn: "Grillost", info: "Dressing, sallad, lök och tomat", brod: 70, mos: 100, meal: 112 },
-      { namn: "Vegetarisk snitsare", info: "Dressing, sallad, tomat, ost, paprika, senap och ketchup", brod: 70, mos: 100, meal: 113 },
-      { namn: "Ekologisk falafel", info: "Dressing, sallad, tomat och lök", mos: 106 },
+      { namn: "Grillost", info: "Dressing, sallad, lök och tomat", brod: 70, mos: 100, meal: 115 },
+      { namn: "Vegetarisk snitsare", info: "Dressing, sallad, tomat, ost, paprika, senap och ketchup", brod: 70, mos: 100, meal: 112 },
+      { namn: "Ekologisk falafel", info: "Dressing, sallad, tomat och lök", mos: 101 },
       { namn: "Vegokorv", info: "Senap och ketchup", brod: 23, mos: 69 },
-      { namn: "Vegobullar", info: "Lingonsylt, sallad och tomat", mos: 101 },
+      { namn: "Vegobullar", info: "Lingonsylt, sallad och tomat", mos: 106 },
       { namn: "Tunnbrödsrulle: vegetarisk snitsare", info: "Dressing, sallad, tomat, ost, paprika, senap och ketchup", pris: 92 },
       { namn: "Tunnbrödsrulle: vegokorv", info: "Senap och ketchup", pris: 79 },
       { namn: "Tunnbrödsrulle: vegobullar", info: "Lingonsylt, sallad och tomat", pris: 95 },
@@ -103,7 +104,8 @@ window.MENY = [
       { namn: "Bacon", pris: 23 },
       { namn: "Skivad / Boston / majonnäsgurka", pris: 18 },
       { namn: "Dressing / mexidressing", pris: 18 },
-      { namn: "Remouladsås / bearnaisesås", pris: 18 },
+      { namn: "Remouladsås", pris: 18 },
+      { namn: "Bearnaisesås", pris: 19 },
       { namn: "Currydressing", pris: 23 },
       { namn: "Dallassallad", pris: 23 },
       { namn: "Räksallad, halv", pris: 36 },

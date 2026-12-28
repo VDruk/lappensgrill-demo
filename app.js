@@ -1,27 +1,29 @@
 (function () {
   "use strict";
 
-  const LABELS = { brod: "Bröd", mos: "Mos/strips", meal: "Meal", pris: "" };
+  const LABELS = { brod: "Bröd", mos: "Mos/strips", strips: "Strips", meal: "Meal", pris: "" };
   const root = document.getElementById("menu-root");
   const chips = document.getElementById("chips");
   let sizeIndex = 1; // 150 g by default
 
   const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
-  function priceCell(key, value) {
+  function priceCell(key, value, labelText) {
     const v = Array.isArray(value) ? value[sizeIndex] : value;
     const multi = Array.isArray(value) ? ` data-prices="${value.join(",")}"` : "";
-    const label = LABELS[key] ? `<small>${LABELS[key]}</small>` : "";
+    const text = labelText || LABELS[key];
+    const label = text ? `<small>${text}</small>` : "";
     return `<span class="price"${multi}>${label}<b>${v}</b><i>kr</i></span>`;
   }
 
   function dish(d) {
-    const prices = ["brod", "mos", "meal", "pris"].filter((k) => d[k] != null).map((k) => priceCell(k, d[k])).join("");
+    const keys = ["brod", "mos", "strips", "meal", "pris"].filter((k) => d[k] != null);
+    const split = d.strips != null; // mos and strips have different prices
+    const prices = keys.map((k) => priceCell(k, d[k], split && k === "mos" ? "Mos" : "")).join("");
     const tag = d.tagg ? `<span class="tag">${esc(d.tagg)}</span>` : "";
     const info = d.info ? `<p class="dish-info">${esc(d.info)}</p>` : "";
-    const keys = ["brod", "mos", "meal", "pris"].filter((k) => d[k] != null);
     const single = keys.length === 1 && !LABELS[keys[0]] ? " single" : "";
-    return `<li class="dish${single}"><div class="dish-text"><h4>${esc(d.namn)}${tag}</h4>${info}</div><div class="prices">${prices}</div></li>`;
+    return `<li class="dish${single}"><div class="dish-text"><h4>${esc(d.namn)}${tag}</h4>${info}</div><div class="prices${split ? " split" : ""}">${prices}</div></li>`;
   }
 
   function render() {

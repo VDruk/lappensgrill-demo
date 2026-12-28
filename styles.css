@@ -93,6 +93,7 @@ h1, h2, h3, h4 { margin: 0; }
 .tag { font-size: 11px; text-transform: uppercase; letter-spacing: .08em; background: var(--gold); color: var(--ink); padding: 2px 8px; border-radius: 999px; }
 .dish-info { margin: 3px 0 0; color: var(--muted); font-size: 14.5px; }
 .prices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; max-width: 330px; }
+.prices.split { grid-template-columns: repeat(2, 1fr); max-width: 218px; }
 .price { display: flex; flex-direction: column; align-items: flex-start; background: var(--cream); border-radius: 10px; padding: 6px 10px; line-height: 1.15; }
 .price small { font-size: 12px; color: var(--muted); }
 .price b { font-size: 19px; font-weight: 700; font-variant-numeric: tabular-nums; }
