@@ -16,7 +16,7 @@ window.MENY = [
       { namn: "Naturell burgare", brod: [48, 58, 64], mos: [79, 89, 88], meal: [91, 102, 109] },
       { namn: "Starburgare", info: "Dressing, sallad, lök, skivad gurka, ketchup och senap", brod: [67, 77, 83], mos: [98, 108, 113], meal: [111, 122, 128] },
       { namn: "Ostburgare", info: "Dressing, sallad, lök, skivad gurka, ost, ketchup och senap", brod: [73, 86, 91], mos: [107, 117, 122], meal: [121, 132, 137] },
-      { namn: "Bacon- och ostburgare", info: "Dressing, sallad, lök, bacon, skivad gurka, ost, ketchup och senap", brod: [94, 103, 109], mos: [124, 134, 139], meal: [139, 149, 154] },
+      { namn: "Bacon- och ostburgare", info: "Dressing, sallad, lök, bacon, ost, ketchup och senap", brod: [94, 103, 109], mos: [124, 134, 139], meal: [139, 149, 154] },
       { namn: "Lappens special", info: "Mexidressing, sallad, lök och västkustsallad", brod: [94, 103, 109], mos: [124, 134, 139], meal: [139, 149, 154], tagg: "Husets" },
       { namn: "Mexiburgare", info: "Mexidressing, sallad, lök, jalapeños, ketchup och senap", brod: [71, 81, 87], mos: [112, 122, 134], meal: [117, 127, 137] },
       { namn: "Bearnaiseburgare", info: "Bearnaisesås, sallad, lök, tomat, ketchup och senap", brod: [68, 79, 85], mos: [99, 109, 115], meal: [114, 124, 132] },
@@ -26,9 +26,9 @@ window.MENY = [
   {
     id: "korv", namn: "Korv",
     ratter: [
-      { namn: "Kokt / grillad", brod: 23, mos: 62 },
-      { namn: "Stekkorv", brod: 46, mos: 76 },
-      { namn: "Bratwurst / chorizo / kabanoss", brod: 46, mos: 76 },
+      { namn: "Kokt / grillad", brod: 23, mos: 68 },
+      { namn: "Stekkorv", brod: 46, mos: 81 },
+      { namn: "Bratwurst / chorizo / kabanoss", brod: 46, mos: 81 },
       { namn: "Halv special", info: "En kokt eller grillad i bröd med mos", brod: 52 },
       { namn: "Hel special", info: "Två kokta eller grillade i bröd med mos", brod: 62, tagg: "Klassiker" },
       { namn: "Stekkorv special", info: "I bröd med mos", brod: 72 },
@@ -48,7 +48,7 @@ window.MENY = [
       { namn: "Hamburgare 90 g", pris: 96 },
       { namn: "Hamburgare 150 g", pris: 106 },
       { namn: "Hamburgare 200 g", pris: 111 },
-      { namn: "Fiskburgare", pris: 82 },
+      { namn: "Fiskburgare", info: "Remouladsås, sallad och tomat", pris: 89 },
       { namn: "Supersnitsare", info: "Dressing, sallad, tomat, ost, paprika, senap och ketchup", pris: 106 },
       { namn: "Lövbit", info: "Bearnaisesås eller persiljesmör, sallad, tomat och lök", pris: 111 },
     ]
@@ -62,7 +62,7 @@ window.MENY = [
       { namn: "Fish and chips", info: "Remouladsås, sallad och tomat", mos: 111 },
       { namn: "Köttbullar 10 st", info: "Lingonsylt, sallad och tomat", mos: 96 },
       { namn: "Chicky bits 8 st", info: "Currydressing, curryketchup, sallad och tomat", mos: 109 },
-      { namn: "Lövbit", info: "Bearnaisesås eller persiljesmör, sallad, tomat och lök", brod: 111 },
+      { namn: "Lövbit", info: "Bearnaisesås eller persiljesmör, sallad, tomat och lök", mos: 111 },
     ]
   },
   {
@@ -96,6 +96,11 @@ window.MENY = [
     ratter: [
       { namn: "Strips / mos, liten", pris: 30 },
       { namn: "Strips / mos, stor", pris: 40 },
+      { namn: "Mozzarella sticks", pris: 23 },
+      { namn: "Chili cheese", pris: 23 },
+      { namn: "Lökringar 7 st", pris: 23 },
+      { namn: "Dipp, flera smaker", pris: 12 },
+      { namn: "Bacon", pris: 23 },
       { namn: "Skivad / Boston / majonnäsgurka", pris: 18 },
       { namn: "Dressing / mexidressing", pris: 18 },
       { namn: "Remouladsås / bearnaisesås", pris: 18 },
